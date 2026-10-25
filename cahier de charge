@@ -1,0 +1,563 @@
+<div align="center">
+
+# ⚽ PLAYER'S HUB
+
+### Plateforme footballistique & Fantasy Football
+
+**Les statistiques du football européen, réunies dans une expérience moderne.**
+
+![Status](https://img.shields.io/badge/Status-In%20Development-22C55E?style=for-the-badge)
+![Frontend](https://img.shields.io/badge/Frontend-React%20%2B%20Vite-61DAFB?style=for-the-badge&logo=react&logoColor=111827)
+![Backend](https://img.shields.io/badge/Backend-Laravel-FF2D20?style=for-the-badge&logo=laravel&logoColor=white)
+![Database](https://img.shields.io/badge/Database-MySQL-4479A1?style=for-the-badge&logo=mysql&logoColor=white)
+
+</div>
+
+---
+
+## 📌 Sommaire
+
+- [1. Présentation](#-1-présentation-du-projet)
+- [2. Objectifs](#-2-objectifs)
+- [3. Périmètre fonctionnel](#-3-périmètre-fonctionnel)
+- [4. Modules de l'application](#-4-modules-de-lapplication)
+- [5. Fantasy Football](#-5-module-fantasy-football)
+- [6. Design System](#-6-design-system)
+- [7. Architecture technique](#-7-architecture-technique)
+- [8. Modèle de données prévisionnel](#-8-modèle-de-données-prévisionnel)
+- [9. API footballistique](#-9-api-footballistique)
+- [10. Sécurité et qualité](#-10-sécurité-et-qualité)
+- [11. Répartition de l'équipe](#-11-répartition-de-léquipe)
+- [12. Organisation GitHub](#-12-organisation-github)
+- [13. Planning](#-13-planning-prévisionnel)
+- [14. Critères d'acceptation](#-14-critères-dacceptation)
+- [15. Livrables](#-15-livrables)
+- [16. Évolutions possibles](#-16-évolutions-possibles)
+
+---
+
+## 🧭 1. Présentation du projet
+
+**Player's Hub** est une application web full-stack consacrée au football européen et au Fantasy Football. Elle rassemble les résultats, calendriers, classements et statistiques des joueurs dans une interface moderne et responsive.
+
+Les utilisateurs pourront également créer une équipe Fantasy, gagner des points calculés à partir des performances réelles des joueurs et comparer leurs résultats dans un classement partagé.
+
+| Information | Description |
+|---|---|
+| Type | Application web full-stack |
+| Équipe | 3 développeurs |
+| Frontend | React + Vite |
+| Backend | Laravel REST API |
+| Base de données | MySQL |
+| Gestion d'état | Redux Toolkit |
+| Langue initiale | Français |
+| Statut | En préparation |
+
+### 🎯 Problématique
+
+Les informations footballistiques sont dispersées sur plusieurs plateformes. Player's Hub vise à centraliser les données utiles et à proposer une expérience Fantasy basée sur les performances réelles.
+
+## 🚀 2. Objectifs
+
+- Centraliser les matchs, résultats et calendriers.
+- Consulter les classements des compétitions européennes.
+- Explorer les profils et statistiques des joueurs.
+- Afficher les meilleurs buteurs, passeurs et gardiens.
+- Proposer une équipe de la semaine calculée à partir des statistiques.
+- Permettre la création et la sauvegarde d'équipes Fantasy.
+- Calculer les points côté Backend.
+- Proposer un classement général partagé entre les utilisateurs.
+- Appliquer les bonnes pratiques de sécurité, de tests et de collaboration Git.
+
+## 🏆 3. Périmètre fonctionnel
+
+### Compétitions ciblées
+
+| Compétition | Pays / Zone |
+|---|---|
+| Premier League | Angleterre |
+| La Liga | Espagne |
+| Serie A | Italie |
+| Bundesliga | Allemagne |
+| Ligue 1 | France |
+| UEFA Champions League | Europe |
+| UEFA Europa League | Europe |
+| UEFA Conference League | Europe |
+
+> La disponibilité réelle de chaque compétition, saison et statistique dépendra du fournisseur de données sélectionné.
+
+### Rôles
+
+**Visiteur**
+- Consulter le Dashboard, les matchs et les classements publics.
+- Rechercher des joueurs et consulter leurs profils.
+
+**Utilisateur connecté**
+- Gérer son profil.
+- Créer et modifier son équipe Fantasy.
+- Choisir ses titulaires, remplaçants, capitaine et vice-capitaine.
+- Consulter ses points et son classement.
+
+**Administrateur**
+- Gérer les comptes et les autorisations.
+- Surveiller la synchronisation des données.
+- Contrôler les erreurs et les traitements Fantasy.
+- Administrer les paramètres prévus par le projet.
+
+## 🧩 4. Modules de l'application
+
+### 4.1 Dashboard
+
+- Derniers résultats et prochains matchs.
+- Scores en direct si disponibles.
+- Aperçu des classements.
+- Meilleurs buteurs et passeurs.
+- Joueur à la une.
+- Indicateurs statistiques.
+- Accès rapide aux compétitions et à Fantasy.
+
+### 4.2 Matchs et alertes
+
+Chaque match pourra afficher les clubs, logos, compétition, date, heure, score, statut et événements disponibles.
+
+Une présentation particulière pourra mettre en avant :
+- Les derbies.
+- Les rencontres à élimination directe.
+- Les matchs ayant un enjeu important pour le titre, la qualification ou le maintien.
+
+Les critères de mise en avant devront être documentés. L'application ne présentera pas une rencontre comme officiellement décisive sans justification.
+
+### 4.3 Pages des compétitions
+
+Chaque page de compétition proposera :
+- Classement.
+- Calendrier et résultats.
+- Journées et tours.
+- Statistiques de la compétition.
+- Meilleurs buteurs et passeurs.
+- Clubs participants.
+
+### 4.4 Pages des clubs
+
+- Nom et logo.
+- Compétition.
+- Classement.
+- Résultats récents et matchs à venir.
+- Effectif et statistiques collectives disponibles.
+
+### 4.5 Annuaire des joueurs
+
+Filtres prévus : nom, club, compétition, nationalité et poste.
+
+Profil d'un joueur, selon la disponibilité des données :
+- Nom, photo, âge et nationalité.
+- Poste, numéro et club actuel.
+- Apparitions et minutes jouées.
+- Buts, passes décisives et cartons.
+- Tirs, tirs cadrés et autres statistiques disponibles.
+
+La valeur marchande ne sera affichée que si une source fiable la fournit. Elle ne doit pas être confondue avec le montant d'un transfert.
+
+### 4.6 Classements individuels
+
+- Meilleurs buteurs.
+- Meilleurs passeurs.
+- Gardiens : clean sheets, buts encaissés, arrêts et autres statistiques disponibles.
+
+Les classements seront filtrables par compétition et saison lorsque les données le permettent.
+
+### 4.7 Team of the Week
+
+L'application proposera une équipe de onze joueurs, initialement en 4-3-3 :
+- 1 gardien.
+- 4 défenseurs.
+- 3 milieux.
+- 3 attaquants.
+
+La sélection sera basée sur une méthode de notation documentée. L'interface précisera si la sélection est calculée par Player's Hub ou publiée officiellement par une source.
+
+### 4.8 Joueur de la semaine / du mois
+
+Une sélection pourra être calculée à partir des buts, passes décisives, temps de jeu et statistiques adaptées au poste. Une sélection interne sera clairement identifiée comme telle.
+
+## 🧙 5. Module Fantasy Football
+
+### 5.1 Règles initiales proposées
+
+| Règle | Valeur |
+|---|---|
+| Budget | 100 M |
+| Effectif total | 15 joueurs |
+| Titulaires | 11 |
+| Remplaçants | 4 |
+| Formation de départ | 4-3-3 |
+| Maximum par club | 3 joueurs |
+
+**Composition de l'effectif :**
+- 2 gardiens.
+- 5 défenseurs.
+- 5 milieux.
+- 3 attaquants.
+
+Les règles devront être validées par l'équipe avant l'implémentation.
+
+### 5.2 Actions utilisateur
+
+- Ajouter ou retirer un joueur.
+- Respecter le budget et les limites de composition.
+- Choisir les titulaires et les remplaçants.
+- Choisir un capitaine et un vice-capitaine.
+- Consulter le budget restant.
+- Consulter les scores par journée et le total de saison.
+
+Les modifications seront validées côté Laravel. Le frontend ne sera pas l'autorité finale sur les règles Fantasy.
+
+### 5.3 Barème de points proposé
+
+| Événement | Points |
+|---|---:|
+| Apparition sur le terrain | +2 |
+| But d'un attaquant | +4 |
+| But d'un milieu | +5 |
+| But d'un défenseur | +6 |
+| But d'un gardien | +6 |
+| Passe décisive | +3 |
+| Clean sheet d'un gardien | +4 |
+| Clean sheet d'un défenseur | +4 |
+| Chaque tranche de 3 arrêts du gardien | +1 |
+| Carton jaune | -1 |
+| Carton rouge | -3 |
+| Capitaine | Multiplicateur ×2 |
+
+Ce barème est une proposition propre à Player's Hub. Les cas limites (minutes jouées, buts contre son camp, remplacements, matchs reportés et corrections statistiques) seront spécifiés dans `docs/fantasy-rules.md`.
+
+### 5.4 Gameweeks et classement
+
+- Définir des périodes communes aux compétitions prises en charge.
+- Fixer une date limite de composition.
+- Verrouiller les équipes après cette date.
+- Enregistrer les points par joueur et par journée.
+- Calculer les points hebdomadaires et cumulés.
+- Publier un classement partagé entre les utilisateurs.
+
+Le calcul sera effectué côté Laravel et devra empêcher le double comptage des mêmes événements.
+
+## 🎨 6. Design System
+
+### 6.1 Direction artistique
+
+Interface sportive moderne, sombre, lisible et responsive. Le bleu nuit forme la base ; le vert sert à mettre en évidence les actions et statistiques positives.
+
+### 6.2 Palette officielle
+
+| Usage | Couleur | HEX |
+|---|---|---|
+| Fond principal | Bleu nuit profond | `#0B1220` |
+| Cartes | Bleu nuit | `#111827` |
+| Surface secondaire | Ardoise | `#1F2937` |
+| Accent principal | Vert football | `#22C55E` |
+| Accent foncé | Vert profond | `#15803D` |
+| Texte principal | Blanc cassé | `#F9FAFB` |
+| Texte secondaire | Gris | `#9CA3AF` |
+| Bordures | Gris bleuté | `#374151` |
+| Succès | Vert | `#22C55E` |
+| Avertissement | Ambre | `#F59E0B` |
+| Erreur | Rouge | `#EF4444` |
+| Information | Bleu | `#3B82F6` |
+
+### 6.3 Typographie et composants
+
+- Police recommandée : Inter ou sans-serif équivalente.
+- Titres de page clairs et hiérarchisés.
+- Chiffres statistiques faciles à repérer.
+- Espacements, rayons de bordure et styles de boutons cohérents.
+
+Composants réutilisables :
+- Sidebar et Navbar.
+- Cartes de statistiques, matchs, clubs et joueurs.
+- Tableaux et badges de statut.
+- Recherche, filtres et pagination.
+- Formulaires, modales et notifications.
+- Indicateurs de chargement et messages d'erreur.
+
+### 6.4 Responsive et accessibilité
+
+L'application devra être adaptée aux ordinateurs, tablettes et mobiles. Les tableaux larges devront proposer un affichage adapté. Le contraste du texte devra être suffisant et les statuts ne devront pas être communiqués uniquement par la couleur.
+
+### 6.5 États de l'interface
+
+Toute page dépendant des données devra gérer :
+- Chargement.
+- Résultat disponible.
+- Aucun résultat.
+- Erreur de requête.
+- Donnée indisponible.
+
+## 🏗️ 7. Architecture technique
+
+### Frontend
+
+| Technologie | Utilisation |
+|---|---|
+| React + Vite | Interface web |
+| React Router | Navigation |
+| Redux Toolkit / React Redux | État global |
+| Axios ou Fetch | Requêtes HTTP |
+| Recharts | Graphiques |
+| Lucide React | Icônes |
+| CSS | Thème et responsive design |
+
+### Backend
+
+| Technologie | Utilisation |
+|---|---|
+| Laravel | Logique métier et API |
+| Laravel Sanctum | Authentification API |
+| Eloquent ORM | Accès aux données |
+| Migrations / Seeders | Structure et données de test |
+| Tests Laravel | Vérification des règles métier |
+
+### Communication
+
+```text
+Navigateur
+    |
+    v
+React + Vite
+    |
+    | Requêtes HTTP / JSON
+    v
+Laravel REST API
+    |
+    +------> Fournisseur de données footballistiques
+    |
+    v
+MySQL
+```
+
+Laravel validera les requêtes, appliquera les règles métier et renverra des réponses JSON. Les règles Fantasy et les permissions seront vérifiées côté serveur.
+
+## 🗄️ 8. Modèle de données prévisionnel
+
+| Table | Responsabilité |
+|---|---|
+| `users` | Comptes utilisateurs |
+| `competitions` | Compétitions |
+| `clubs` | Clubs |
+| `players` | Joueurs |
+| `player_statistics` | Statistiques des joueurs |
+| `matches` | Matchs et résultats |
+| `match_events` | Événements disponibles |
+| `fantasy_teams` | Équipes Fantasy |
+| `fantasy_team_players` | Composition des équipes |
+| `gameweeks` | Journées Fantasy |
+| `fantasy_lineups` | Compositions validées |
+| `fantasy_player_points` | Détail des points |
+| `fantasy_user_scores` | Totaux par utilisateur et journée |
+| `api_sync_logs` | Historique des synchronisations |
+
+> Ce modèle est prévisionnel. Les relations, clés étrangères, contraintes d'unicité et champs exacts seront définis pendant la conception de la base de données.
+
+## 🌐 9. API footballistique
+
+Un fournisseur externe sera sélectionné après vérification de sa couverture, de ses tarifs et de ses limites. API-Football fait partie des options à évaluer.
+
+Le Backend devra :
+- Récupérer et valider les réponses.
+- Normaliser les données.
+- Enregistrer les informations utiles.
+- Gérer les erreurs, délais d'attente et limites de requêtes.
+- Mettre en cache les données lorsque c'est pertinent.
+- Journaliser les synchronisations.
+
+Les clés API privées resteront côté Backend et ne seront jamais publiées dans le dépôt GitHub.
+
+Les statistiques non fournies par la source ne seront pas inventées. Les données live, valeurs marchandes et sélections officielles dépendront de sources vérifiées.
+
+## 🔐 10. Sécurité et qualité
+
+### Sécurité
+- Hachage des mots de passe.
+- Validation des données côté Backend.
+- Contrôle des rôles et permissions.
+- Protection des routes privées.
+- Gestion sécurisée de l'authentification.
+- Secrets dans les variables d'environnement.
+- Configuration CORS adaptée.
+- Protection contre la modification des équipes d'autres utilisateurs.
+- Limitation des requêtes sensibles lorsque nécessaire.
+
+### Tests prioritaires
+- Inscription, connexion et autorisations.
+- Validation des formulaires.
+- Création et modification d'une équipe Fantasy.
+- Respect du budget, des postes et des limites par club.
+- Verrouillage des compositions.
+- Calcul des points et multiplicateur du capitaine.
+- Prévention du double calcul.
+- Mise à jour du classement.
+- Gestion des erreurs du fournisseur externe.
+
+## 👥 11. Répartition de l'équipe
+
+La répartition ci-dessous est une proposition à confirmer par les trois membres.
+
+### Membre 1 — Frontend
+- Architecture React et navigation.
+- Dashboard et pages publiques.
+- Composants réutilisables.
+- Design system et responsive.
+- Intégration des graphiques et des états de chargement.
+
+### Membre 2 — Backend
+- Architecture Laravel.
+- MySQL, migrations et modèles.
+- REST API et validation.
+- Authentification avec Sanctum.
+- Permissions et tests API.
+
+### Membre 3 — Données et Fantasy
+- Évaluation et intégration de l'API footballistique.
+- Synchronisation des données.
+- Règles Fantasy.
+- Calcul des points et Gameweeks.
+- Classement général et tests associés.
+
+### Travail collectif
+Les trois membres participeront à la conception, aux revues de code, aux tests d'intégration, à la documentation et à la préparation de la soutenance. Les responsabilités pourront être adaptées selon les compétences de chacun.
+
+## 🔀 12. Organisation GitHub
+
+### Structure proposée
+
+```text
+players-hub/
+├── frontend/
+├── backend/
+├── docs/
+│   ├── cahier-des-charges.md
+│   ├── database-schema.md
+│   ├── api-documentation.md
+│   └── fantasy-rules.md
+├── .gitignore
+└── README.md
+```
+
+### Branches
+
+- `main` : version stable.
+- `develop` : intégration des fonctionnalités.
+- `feature/frontend-dashboard`
+- `feature/backend-api`
+- `feature/fantasy-engine`
+
+### Exemples de commits
+
+```text
+feat: add dashboard layout
+feat: create players API
+feat: implement fantasy team creation
+fix: prevent duplicate fantasy points
+docs: update installation guide
+test: add fantasy scoring tests
+```
+
+Les tâches seront suivies avec GitHub Issues ou GitHub Projects. Les changements importants passeront par une Pull Request et une vérification avant fusion.
+
+Ne jamais committer `.env`, les clés API ou les mots de passe.
+
+## 🗓️ 13. Planning prévisionnel
+
+| Phase | Travail | Résultat attendu |
+|---|---|---|
+| 1. Préparation | Dépôt, outils, React, Laravel, MySQL | Environnement fonctionnel |
+| 2. Conception | Maquettes, modèle de données, API, règles Fantasy | Conception validée |
+| 3. Socle | Navigation, Dashboard, premiers endpoints | Première version intégrée |
+| 4. Football | Matchs, compétitions, clubs et joueurs | Pages alimentées par les données |
+| 5. Fantasy | Authentification, équipes, points, classement | Fantasy multi-utilisateur |
+| 6. Finalisation | Tests, corrections, documentation, soutenance | Version stable |
+
+Les dates seront ajoutées une fois la date de soutenance et la disponibilité des membres confirmées.
+
+## ✅ 14. Critères d'acceptation
+
+### Interface
+- [ ] Navigation fonctionnelle.
+- [ ] Pages principales accessibles.
+- [ ] Design system respecté.
+- [ ] Responsive ordinateur, tablette et mobile.
+- [ ] États de chargement, d'erreur et de données vides gérés.
+
+### Données
+- [ ] Source footballistique documentée.
+- [ ] Compétitions disponibles identifiées.
+- [ ] Résultats et classements cohérents avec la source.
+- [ ] Aucune statistique inventée.
+- [ ] Erreurs de synchronisation traitées.
+
+### Authentification
+- [ ] Inscription et connexion fonctionnelles.
+- [ ] Routes privées protégées.
+- [ ] Permissions vérifiées côté Backend.
+
+### Fantasy
+- [ ] Création d'équipe fonctionnelle.
+- [ ] Budget et postes contrôlés.
+- [ ] Capitaine pris en compte.
+- [ ] Points calculés côté Laravel.
+- [ ] Double comptage empêché.
+- [ ] Scores sauvegardés dans MySQL.
+- [ ] Classement partagé entre utilisateurs.
+
+### Collaboration
+- [ ] README et documentation à jour.
+- [ ] Aucun secret dans Git.
+- [ ] Tests critiques exécutés.
+- [ ] Contributions des membres identifiables.
+
+## 📦 15. Livrables
+
+- Code source React.
+- Code source Laravel.
+- Migrations et seeders.
+- Documentation du modèle de données.
+- Documentation des endpoints API.
+- Documentation des règles Fantasy.
+- Guide d'installation.
+- Fichier `.env.example` sans secrets.
+- Tests des fonctionnalités critiques.
+- README complet.
+- Démonstration fonctionnelle.
+- Support de soutenance.
+
+## 🔮 16. Évolutions possibles
+
+Après la première version :
+- Notifications personnalisées.
+- Clubs et joueurs favoris.
+- Comparaison avancée des joueurs.
+- Historique des performances.
+- Badges et récompenses Fantasy.
+- Transferts limités par journée.
+- Ligues privées entre amis.
+- Classements par compétition.
+- Interface multilingue.
+- Statistiques prédictives documentées.
+
+Ces évolutions resteront secondaires tant que les fonctionnalités essentielles ne sont pas stables.
+
+---
+
+## 🏁 Conclusion
+
+Player's Hub est un projet full-stack qui associe statistiques footballistiques, visualisation de données et Fantasy Football multi-utilisateur.
+
+Il permettra à l'équipe de pratiquer React, Redux Toolkit, Laravel, MySQL, la conception d'API, la sécurité, les tests et le travail collaboratif avec GitHub.
+
+**Règle de l'équipe :** une fonctionnalité est considérée comme terminée lorsqu'elle est intégrée, testée, documentée et validée.
+
+<div align="center">
+
+**PLAYER'S HUB — One game. Real stats. Your team.**
+
+</div>
