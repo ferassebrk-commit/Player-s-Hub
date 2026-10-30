@@ -1,26 +1,64 @@
+function MatchCard({ match }) {
+  const liveStatuses = ['1H', '2H', 'HT', 'ET', 'BT', 'P', 'LIVE']
+  const finishedStatuses = ['FT', 'AET', 'PEN']
+  const upcomingStatuses = ['NS', 'TBD']
 
-function MatchCard({ match, tomorrow = false }) {
+  const isLive = liveStatuses.includes(match.status)
+  const isFinished = finishedStatuses.includes(match.status)
+  const isUpcoming = upcomingStatuses.includes(match.status)
+
+  const getStatus = () => {
+    if (isLive) return 'LIVE'
+    if (isFinished) return 'FINISHED'
+    if (isUpcoming) return 'UPCOMING'
+    return match.status
+  }
+
   return (
     <div className="match-card">
-      <div className="match-league">{match.league}</div>
 
       <div className="match-teams">
+
         <div className="team">
-          <span className="team-logo">{match.homeLogo}</span>
+          {match.homeLogo ? (
+            <img
+              src={match.homeLogo}
+              alt={match.home}
+              className="team-logo"
+            />
+          ) : (
+            <span className="team-logo">⚽</span>
+          )}
+
           <span>{match.home}</span>
         </div>
 
-        <strong>{tomorrow ? match.time : match.score}</strong>
+        <strong>
+          {isUpcoming ? match.time : match.score}
+        </strong>
 
         <div className="team">
-          <span className="team-logo">{match.awayLogo}</span>
+          {match.awayLogo ? (
+            <img
+              src={match.awayLogo}
+              alt={match.away}
+              className="team-logo"
+            />
+          ) : (
+            <span className="team-logo">⚽</span>
+          )}
+
           <span>{match.away}</span>
         </div>
+
       </div>
 
-      <div className={tomorrow ? 'match-status upcoming' : `match-status ${match.status === 'LIVE' ? 'live' : ''}`}>
-        {tomorrow ? 'UPCOMING' : match.status}
+      <div
+        className={`match-status ${isLive ? 'live' : ''} ${isUpcoming ? 'upcoming' : ''}`}
+      >
+        {getStatus()}
       </div>
+
     </div>
   )
 }

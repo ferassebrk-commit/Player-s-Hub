@@ -8,7 +8,7 @@ function Navbar() {
         Home <span>/</span> Dashboard
       </div>
 
-      <input
+      <input  className="navbar-search"
         type="text"
         placeholder="⌕ Search players, clubs, competitions..."
       />

@@ -1,91 +1,14 @@
-
 import Sidebar from './components/Sidebar'
 import Navbar from './components/Navbar'
 import FeaturedPlayer from './components/FeaturedPlayer'
 import MatchSection from './components/MatchSection'
-import PopularLeagues from './components/PopularLeagues'
 import PlayerList from './components/PlayerList'
 import Standings from './components/Standings'
 import LatestNews from './components/LatestNews'
 import './App.css'
+import { useState, useEffect } from 'react'
 
-// Today's matches
-const todayMatches = [
-  {
-    league: 'Premier League',
-    home: 'Man City',
-    away: 'Arsenal',
-    score: '2 - 1',
-    status: 'LIVE',
-    homeLogo: '🔵',
-    awayLogo: '🔴',
-  },
-  {
-    league: 'La Liga',
-    home: 'Real Madrid',
-    away: 'Barcelona',
-    score: '1 - 1',
-    status: 'LIVE',
-    homeLogo: '⚪',
-    awayLogo: '🔵',
-  },
-  {
-    league: 'Bundesliga',
-    home: 'Bayern Munich',
-    away: 'Dortmund',
-    score: '3 - 0',
-    status: 'FINISHED',
-    homeLogo: '🔴',
-    awayLogo: '🟡',
-  },
-  {
-    league: 'Ligue 1',
-    home: 'PSG',
-    away: 'Marseille',
-    score: '0 - 0',
-    status: 'LIVE',
-    homeLogo: '🔵',
-    awayLogo: '⚪',
-  },
-]
-
-// Tomorrow's matches
-const tomorrowMatches = [
-  {
-    league: 'Premier League',
-    home: 'Liverpool',
-    away: 'Man United',
-    time: '18:30',
-    homeLogo: '🔴',
-    awayLogo: '🔴',
-  },
-  {
-    league: 'Serie A',
-    home: 'Juventus',
-    away: 'Inter',
-    time: '20:45',
-    homeLogo: '⚫',
-    awayLogo: '🔵',
-  },
-  {
-    league: 'La Liga',
-    home: 'Atletico Madrid',
-    away: 'Real Sociedad',
-    time: '21:00',
-    homeLogo: '🔴',
-    awayLogo: '⚪',
-  },
-  {
-    league: 'Serie A',
-    home: 'AC Milan',
-    away: 'Napoli',
-    time: '19:00',
-    homeLogo: '🔴',
-    awayLogo: '🔵',
-  },
-]
-
-// Players data
+// Temporary players data
 const players = [
   { name: 'K. Mbappé', rating: '8.8', club: 'Real Madrid' },
   { name: 'E. Haaland', rating: '8.6', club: 'Man City' },
@@ -94,9 +17,95 @@ const players = [
   { name: 'V. Osimhen', rating: '8.1', club: 'Galatasaray' },
 ]
 
-
-// Main App
 function App() {
+  const [games, setGames] = useState([])
+  const [loading, setLoading] = useState(true)
+  const [error, setError] = useState('')
+
+  // Get football matches from Backend API
+  async function getGames() {
+    setLoading(true)
+    setError('')
+
+    try {
+      const response = await fetch('http://localhost:3000/api/games')
+
+      if (!response.ok) {
+        throw new Error(`Erreur serveur: ${response.status}`)
+      }
+
+      const result = await response.json()
+
+      if (result.error) {
+        throw new Error(JSON.stringify(result.error))
+      }
+
+      setGames(result.data || [])
+    } catch (err) {
+      setError(err.message)
+    } finally {
+      setLoading(false)
+    }
+  }
+
+  // Load matches automatically
+  useEffect(() => {
+    getGames()
+  }, [])
+
+  // Convert API-Football match to dashboard format
+  const formatGame = (game) => ({
+    id: game.fixture.id,
+    leagueId: game.league?.id,
+    league: game.league?.name || 'Football',
+    leagueLogo: game.league?.logo || '',
+    country: game.league?.country || '',
+    home: game.teams?.home?.name || 'Home Team',
+    away: game.teams?.away?.name || 'Away Team',
+    score: `${game.goals?.home ?? '-'} - ${game.goals?.away ?? '-'}`,
+    status: game.fixture?.status?.short || 'NS',
+    time: new Date(game.fixture.date).toLocaleTimeString('fr-MA', {
+      timeZone: 'Africa/Casablanca',
+      hour: '2-digit',
+      minute: '2-digit',
+    }),
+    homeLogo: game.teams?.home?.logo,
+    awayLogo: game.teams?.away?.logo,
+  })
+
+  // Sort all matches by date
+  const sortedGames = [...games].sort(
+    (a, b) => new Date(a.fixture.date) - new Date(b.fixture.date)
+  )
+
+  // Group matches by league
+  const leagueGroups = Object.values(
+    sortedGames.reduce((groups, game) => {
+      const leagueId = game.league?.id || 'other'
+
+      if (!groups[leagueId]) {
+        groups[leagueId] = {
+          id: leagueId,
+          name: game.league?.name || 'Other competitions',
+          logo: game.league?.logo || '',
+          country: game.league?.country || '',
+          matches: [],
+        }
+      }
+
+      groups[leagueId].matches.push(formatGame(game))
+
+      return groups
+    }, {})
+  ).sort((a, b) => a.name.localeCompare(b.name))
+
+  // Count live matches
+  const liveStatuses = ['1H', '2H', 'HT', 'ET', 'BT', 'P', 'LIVE']
+
+  const liveMatches = games.filter(game =>
+    liveStatuses.includes(game.fixture?.status?.short)
+  )
+
   return (
     <div className="app">
       <Sidebar />
@@ -107,32 +116,54 @@ function App() {
         <div className="dashboard">
 
           <FeaturedPlayer
-            name="Kylian Mbappé"
-            club="Real Madrid"
-            country="France"
-            goals={7}
-            assists={2}
-            rating={8.8}
+            name="Football"
+            club="World Football"
+            country="International"
+            goals={0}
+            assists={0}
+            rating={0}
           />
 
-          {/* Matches Section */}
-          <div className="matches-grid">
-            <MatchSection
-              title="Today's Matches"
-              matches={todayMatches}
-            />
+          {/* Matches grouped by league */}
 
-            <MatchSection
-              title="Tomorrow's Matches"
-              matches={tomorrowMatches}
-              tomorrow
-            />
+          {loading && <p>Loading football matches...</p>}
 
-            <PopularLeagues />
-          </div>
+          {error && (
+            <p className="error-message">
+              Error loading matches: {error}
+            </p>
+          )}
+
+          {!loading && !error && games.length === 0 && (
+            <p>No matches available for this date.</p>
+          )}
+
+          {!loading && !error && leagueGroups.length > 0 && (
+            <div className="matches-grid leagues-grid">
+              {leagueGroups.map(league => (
+                <MatchSection
+                  key={league.id}
+                  title={league.name}
+                  leagueLogo={league.logo}
+                  country={league.country}
+                  matches={league.matches}
+                />
+              ))}
+            </div>
+          )}
+
+          {/* Live Matches Count */}
+
+          {!loading && liveMatches.length > 0 && (
+            <p className="live-matches-count">
+              🔴 {liveMatches.length} Live Match(es)
+            </p>
+          )}
 
           {/* Players and News Section */}
+
           <div className="bottom-grid">
+
             <PlayerList
               title="Top Players of the Week"
               players={players}
@@ -144,10 +175,10 @@ function App() {
               valuable
             />
 
-            
             <LatestNews />
 
             <Standings />
+
           </div>
 
         </div>
