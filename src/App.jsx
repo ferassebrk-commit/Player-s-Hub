@@ -5,6 +5,8 @@ import MatchSection from './components/MatchSection'
 import PlayerList from './components/PlayerList'
 import Standings from './components/Standings'
 import LatestNews from './components/LatestNews'
+import PlayersTable from './components/PlayersTable'
+import CurrentSquad from './components/CurrentSquad'
 import './App.css'
 import { useState, useEffect } from 'react'
 
@@ -76,7 +78,7 @@ function App() {
   // Sort all matches by date
   const sortedGames = [...games].sort(
     (a, b) => new Date(a.fixture.date) - new Date(b.fixture.date)
-  )
+  ).slice(0, 9)
 
   // Group matches by league
   const leagueGroups = Object.values(
@@ -159,6 +161,9 @@ function App() {
               🔴 {liveMatches.length} Live Match(es)
             </p>
           )}
+          {/* <PlayersTable /> */}
+          <CurrentSquad />
+          
 
           {/* Players and News Section */}
 
