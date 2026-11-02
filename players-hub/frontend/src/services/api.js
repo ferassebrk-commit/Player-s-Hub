@@ -1,7 +1,7 @@
+
 import axios from 'axios';
 import { DEMO_PLAYERS, DEMO_MATCHES } from '../data/demoData';
 
-// URL de votre backend Express (ex: http://localhost:3000/api)
 const API_BASE_URL = 'http://localhost:3000/api';
 
 const apiClient = axios.create({
@@ -12,58 +12,106 @@ const apiClient = axios.create({
   },
 });
 
-// Service unifié : bascule automatiquement sur les données démo si l'API échoue ou si le mode démo est activé
+// Convert API-Football fixture to our app format
+const normalizeMatch = (item) => {
+  const statusCode = item.fixture.status.short;
+
+  const liveStatuses = ['1H', 'HT', '2H', 'ET', 'BT', 'P'];
+  const finishedStatuses = ['FT', 'AET', 'PEN'];
+
+  let status = 'UPCOMING';
+
+  if (liveStatuses.includes(statusCode)) {
+    status = 'LIVE';
+  } else if (finishedStatuses.includes(statusCode)) {
+    status = 'FINISHED';
+  }
+
+  return {
+    id: item.fixture.id,
+    competition: item.league.name,
+    competitionLogo: item.league.logo,
+    status,
+    time: item.fixture.status.elapsed
+      ? `${item.fixture.status.elapsed}'`
+      : statusCode === 'FT' ? 'FT' : '',
+    homeTeam: {
+      name: item.teams.home.name,
+      logo: item.teams.home.logo,
+      score: item.goals.home,
+    },
+    awayTeam: {
+      name: item.teams.away.name,
+      logo: item.teams.away.logo,
+      score: item.goals.away,
+    },
+    venue: item.fixture.venue?.name || 'Unknown venue',
+  };
+};
+
+const extractData = (response) => {
+  if (!response.data.success) {
+    throw new Error(response.data.message || 'API request failed');
+  }
+
+  return response.data.data;
+};
+
 export const footballService = {
-  // Récupérer les matchs en direct ou du jour
-  async getMatches(isDemoMode = true) {
+  async getMatches(isDemoMode = false) {
     if (isDemoMode) return DEMO_MATCHES;
+
     try {
       const response = await apiClient.get('/matches');
-      return response.data;
+      const matches = extractData(response);
+
+      return matches.map(normalizeMatch);
     } catch (error) {
-      console.warn('API error, falling back to demo matches:', error);
+      console.warn('Matches API error:', error);
       return DEMO_MATCHES;
     }
   },
 
-  // Récupérer la liste des joueurs / top scores
-  async getPlayers(isDemoMode = true) {
+  async getPlayers(isDemoMode = false) {
     if (isDemoMode) return DEMO_PLAYERS;
+
     try {
       const response = await apiClient.get('/players');
-      return response.data;
+      return extractData(response);
     } catch (error) {
-      console.warn('API error, falling back to demo players:', error);
+      console.warn('Players API error:', error);
       return DEMO_PLAYERS;
     }
   },
 
-  // Récupérer les détails d'un joueur spécifique
-  async getPlayerById(id, isDemoMode = true) {
+  async getPlayerById(id, isDemoMode = false) {
     if (isDemoMode) {
-      return DEMO_PLAYERS.find(p => p.id == id) || DEMO_PLAYERS[0];
+      return DEMO_PLAYERS.find(p => p.id == id) || null;
     }
-    try {
-      const response = await apiClient.get(`/players/${id}`);
-      return response.data;
-    } catch (error) {
-      console.warn('API error, falling back to demo player:', error);
-      return DEMO_PLAYERS[0];
-    }
+
+    const players = await this.getPlayers(false);
+
+    return players.find(
+      player => player.player?.id == id || player.id == id
+    ) || null;
   },
 
-  // Récupérer le classement d'une ligue (ex: Premier League ID 39)
-  async getStandings(leagueId = 39, isDemoMode = true) {
+  async getStandings(leagueId = 39, isDemoMode = false) {
     if (isDemoMode) {
-      // Données de secours ou simulées pour la démo
-      return { league: 'Premier League', standings: [] };
+      return {
+        league: 'Premier League',
+        standings: [],
+      };
     }
+
     try {
       const response = await apiClient.get(`/leagues/${leagueId}/standings`);
-      return response.data;
+      return extractData(response);
     } catch (error) {
-      console.warn('API error fetching standings:', error);
+      console.warn('Standings API error:', error);
       return null;
     }
-  }
+  },
 };
+cd backend
+npm run dev
