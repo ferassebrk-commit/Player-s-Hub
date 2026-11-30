@@ -24,7 +24,6 @@ function App() {
   const [loading, setLoading] = useState(true)
   const [error, setError] = useState('')
 
-  // Get football matches from Backend API
   async function getGames() {
     setLoading(true)
     setError('')
@@ -50,12 +49,10 @@ function App() {
     }
   }
 
-  // Load matches automatically
   useEffect(() => {
     getGames()
   }, [])
 
-  // Convert API-Football match to dashboard format
   const formatGame = (game) => ({
     id: game.fixture.id,
     leagueId: game.league?.id,
@@ -75,12 +72,10 @@ function App() {
     awayLogo: game.teams?.away?.logo,
   })
 
-  // Sort all matches by date
   const sortedGames = [...games].sort(
     (a, b) => new Date(a.fixture.date) - new Date(b.fixture.date)
   ).slice(0, 9)
 
-  // Group matches by league
   const leagueGroups = Object.values(
     sortedGames.reduce((groups, game) => {
       const leagueId = game.league?.id || 'other'
@@ -101,7 +96,6 @@ function App() {
     }, {})
   ).sort((a, b) => a.name.localeCompare(b.name))
 
-  // Count live matches
   const liveStatuses = ['1H', '2H', 'HT', 'ET', 'BT', 'P', 'LIVE']
 
   const liveMatches = games.filter(game =>
@@ -126,7 +120,7 @@ function App() {
             rating={0}
           />
 
-          {/* Matches grouped by league */}
+          {}
 
           {loading && <p>Loading football matches...</p>}
 
@@ -154,7 +148,7 @@ function App() {
             </div>
           )}
 
-          {/* Live Matches Count */}
+          {}
 
           {!loading && liveMatches.length > 0 && (
             <p className="live-matches-count">
@@ -165,7 +159,7 @@ function App() {
           <CurrentSquad />
           
 
-          {/* Players and News Section */}
+          {}
 
           <div className="bottom-grid">
 
