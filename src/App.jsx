@@ -10,7 +10,6 @@ import CurrentSquad from './components/CurrentSquad'
 import './App.css'
 import { useState, useEffect } from 'react'
 
-// Temporary players data
 const players = [
   { name: 'K. Mbappé', rating: '8.8', club: 'Real Madrid' },
   { name: 'E. Haaland', rating: '8.6', club: 'Man City' },
@@ -155,7 +154,7 @@ function App() {
               🔴 {liveMatches.length} Live Match(es)
             </p>
           )}
-          {/* <PlayersTable /> */}
+          {}
           <CurrentSquad />
           
 
