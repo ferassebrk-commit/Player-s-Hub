@@ -1,0 +1,13 @@
+.filters{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}
+.filters label{color:var(--muted);font-size:13px;min-width:0}
+.filters select,.filters input{margin-top:6px;width:100%;min-width:0;color:white;height:44px;padding:8px}
+.result{display:flex;flex-direction:column}
+.result .match-teams{flex:1;margin-bottom:12px}
+.result .match-status{border-top:1px solid var(--edge);padding-top:10px}
+.result b,.all-results{color:var(--green)}
+.result b{display:block}
+.pagination{display:flex;align-items:center;justify-content:center;gap:16px;margin:26px auto}
+.pagination button:disabled{opacity:.55}
+.main-content>.demo-grid+small{display:block;margin-top:22px}
+@media(max-width:1050px){.filters{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:520px){.filters{grid-template-columns:1fr}.pagination{gap:8px;font-size:13px}.pagination button{padding:9px}.demo-head h2{font-size:18px}}

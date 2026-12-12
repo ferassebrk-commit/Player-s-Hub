@@ -1,0 +1,54 @@
+.sidebar .brand{gap:8px;font-size:18px;margin-inline:0;white-space:nowrap}
+.sidebar .brand span{width:34px;line-height:36px;flex:none}
+.theme-switch,.toast button{display:grid;place-items:center;padding:0;width:36px;height:36px;flex:none}
+.theme-switch{margin-left:auto;border-radius:50%;color:var(--green)}
+.toast{position:fixed;z-index:20;right:20px;bottom:calc(20px + env(safe-area-inset-bottom));display:flex;align-items:center;gap:12px;padding:12px 12px 12px 18px;max-width:min(420px,calc(100vw - 40px));overflow-wrap:anywhere;color:#f7fafc;background:#112d27;border:1px solid #3b906c;border-radius:14px;box-shadow:0 12px 36px #02130f40;font-weight:600}
+.toast span{color:#58ed99;font-size:20px}
+.toast button{background:transparent;border:none;color:inherit;font-size:22px}
+.loading-cards{margin-top:22px}
+.loading-cards>div:first-child,.loading-cards .demo-grid>div{height:145px;border-radius:16px;background:linear-gradient(100deg,var(--edge) 28%,#ffffff20 46%,var(--edge) 64%);background-size:230% 100%}
+.loading-cards>div:first-child{height:76px;margin-bottom:18px}
+@media(max-width:600px){
+  .sidebar .brand{font-size:16px;gap:6px}
+  .sidebar{gap:8px}
+  .sidebar .coach-link{max-width:calc(100% - 190px);font-size:12px;padding-inline:8px}
+  .toast{bottom:12px;right:12px;max-width:calc(100vw - 24px)}
+}
+
+/* Keep stadium photos, player spotlights and the pitch dark in both themes. */
+:root[data-theme="light"]{color-scheme:light;--edge:#d5e1df;--muted:#4d625f;--green:#087447}
+[data-theme="light"] body{background:#eff5f3;color:#112b27}
+[data-theme="light"] :is(.sidebar,.panel,.club-player,.club-numbers,.league-table table,.board-table table){background:#fff}
+[data-theme="light"] :is(.panel,.club-player,.club-numbers,.board-table){box-shadow:0 4px 14px #112b2708}
+[data-theme="light"] :is(.league-table thead,.board-table thead,.board-head nav a,.week-head nav a,.ranking .portrait,.club-player span){background:#e4eeeb}
+[data-theme="light"] :is(input,select,.filters select,.filters input){background:#f7faf9;color:#112b27}
+[data-theme="light"] input::placeholder{color:#617471}
+[data-theme="light"] button:where(:not(.navigation button,.line button,.toast button,.demo-head button)){background:#fff}
+[data-theme="light"] :is(.round,.demo-row:target,.my-rank,.current-coach,.league-table tbody tr:first-child,.league-table tbody tr:hover,.navigation [aria-current]){background:#d8f5e6}
+[data-theme="light"] :is(.featured-player,.profile-hero,.account-banner,.club-banner,.winner,.podium,.weekly .spotlight,.pitch,.toast){color:#fff;--green:#58ed99;--muted:#c2d2dd}
+[data-theme="light"] .weekly .spotlight{background:radial-gradient(ellipse at 95% 35%,#775d28,transparent 54%),#141e2b}
+[data-theme="light"] .player{background:radial-gradient(circle at 90% 45%,#c3e7d8,transparent 46%),white}
+[data-theme="light"] .sidebar .coach-link{border-color:#9bcdb7}
+[data-theme="light"] .brand span,[data-theme="light"] .current-coach em{background:#087447;color:white}
+[data-theme="light"] :is(.roster>button,.profile-grid button:enabled,.player button:enabled,.account .account-primary,.league-table nav [aria-current],.board-head nav [aria-current],.week-head nav a[aria-current]){background:#087447;color:white}
+[data-theme="light"] .featured-content button{background:#58ed99;color:#072219}
+[data-theme="light"] button:hover:enabled,[data-theme="light"] button[aria-pressed=true],[data-theme="light"] .league-table nav a:hover{background:#075d40;color:white}
+[data-theme="light"] .account [role=alert]{color:#ad273b}
+[data-theme="light"] .loading-cards{--edge:#dae6e2}
+
+@keyframes page-in{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+@keyframes loading-sweep{from{background-position:100% 0}to{background-position:-100% 0}}
+@media(prefers-reduced-motion:no-preference){
+  .main-content,.toast{animation:page-in .22s ease-out}
+  .loading-cards>div:first-child,.loading-cards .demo-grid>div{animation:loading-sweep 1.4s linear infinite}
+  .player,.result,.club-player,.line .portrait,.navigation button,button{transition:transform .18s ease,border-color .18s,background-color .18s,color .18s}
+  button:active:enabled{transform:scale(.97)}
+}
+@media(hover:hover) and (prefers-reduced-motion:no-preference){
+  .player:hover,.result:hover,a.club-player:hover{transform:translateY(-3px);border-color:var(--green)}
+  .line a:hover .portrait{transform:scale(1.08)}
+}
+@media(prefers-reduced-motion:reduce){
+  button{transition:none}
+  .line a:hover .kit{transform:none}
+}

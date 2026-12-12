@@ -1,195 +1,159 @@
-import Sidebar from './components/Sidebar'
-import Navbar from './components/Navbar'
-import FeaturedPlayer from './components/FeaturedPlayer'
-import MatchSection from './components/MatchSection'
-import PlayerList from './components/PlayerList'
-import Standings from './components/Standings'
-import LatestNews from './components/LatestNews'
-import PlayersTable from './components/PlayersTable'
-import CurrentSquad from './components/CurrentSquad'
-import './App.css'
-import { useState, useEffect } from 'react'
+import { lazy, Suspense } from 'react'
+import { useDispatch, useSelector } from 'react-redux'
+import {
+  addPlayer, removePlayer, promotePlayer, assignLeader, loadExample,
+  selectSquad, selectTeam, selectScores, selectBudget, selectBench, selectWarning,
+} from './store/fantasySlice'
+import { Link, Navigate, useLocation, useNavigate, useParams, useSearchParams } from 'react-router-dom'
+import Account from './components/Account'
+import { selectUser } from './store/authSlice'
+import Profile from './components/Profile'
+import LeagueTable from './components/LeagueTable'
+import { playerPath } from './data/profile'
+import { ThemeSwitch, LoadingCards } from './components/Experience'
+import WeeklyTeam from './components/WeeklyTeam'
+import Leaderboard from './components/Leaderboard'
+import { positions } from './data/demo'
+import { directory } from './data/directory'
+import { DirectoryFilters, Overview } from './components/Directory'
+import { issue, limits } from './data/fantasy'
+import { Icon, Kit, Pitch, Portrait } from './components/Football'
+import './football.css'
 
-// Temporary players data
-const players = [
-  { name: 'K. Mbappé', rating: '8.8', club: 'Real Madrid' },
-  { name: 'E. Haaland', rating: '8.6', club: 'Man City' },
-  { name: 'L. Yamal', rating: '8.4', club: 'Barcelona' },
-  { name: 'M. Salah', rating: '8.2', club: 'Liverpool' },
-  { name: 'V. Osimhen', rating: '8.1', club: 'Galatasaray' },
-]
+const Club = lazy(() => import('./components/Club'))
+const Results = lazy(() => import('./components/Results'))
+const pages = ['Accueil', 'Matchs', 'Joueurs', 'Classements', 'Onze type', 'Fantasy']
+const paths = ['/', '/matches', '/players', '/rankings', '/team-of-the-week', '/fantasy']
 
 function App() {
-  const [games, setGames] = useState([])
-  const [loading, setLoading] = useState(true)
-  const [error, setError] = useState('')
-
-  // Get football matches from Backend API
-  async function getGames() {
-    setLoading(true)
-    setError('')
-
-    try {
-      const response = await fetch('http://localhost:3000/api/games')
-
-      if (!response.ok) {
-        throw new Error(`Erreur serveur: ${response.status}`)
-      }
-
-      const result = await response.json()
-
-      if (result.error) {
-        throw new Error(JSON.stringify(result.error))
-      }
-
-      setGames(result.data || [])
-    } catch (err) {
-      setError(err.message)
-    } finally {
-      setLoading(false)
-    }
+  const navigate = useNavigate()
+  const { pathname, search: queryString } = useLocation()
+  const user = useSelector(selectUser)
+  const accountPage = ['/login','/register','/profile'].includes(pathname)
+  const { slug, clubId } = useParams()
+  const leaderboard = pathname === '/leaderboard'
+  const page = leaderboard ? 'Classement Fantasy' : clubId ? 'Fiche du club' : slug ? 'Joueurs' : pages[paths.indexOf(pathname)] ?? 'Accueil'
+  const [params, setParams] = useSearchParams()
+  const query = params.get('q') ?? ''
+  const clubTable = page === 'Classements' && params.get('view') !== 'players'
+  function search(value) {
+    const next = new URLSearchParams(params)
+    if (value) next.set('q',value)
+    else next.delete('q')
+    setParams(next, { replace: true })
   }
-
-  // Load matches automatically
-  useEffect(() => {
-    getGames()
-  }, [])
-
-  // Convert API-Football match to dashboard format
-  const formatGame = (game) => ({
-    id: game.fixture.id,
-    leagueId: game.league?.id,
-    league: game.league?.name || 'Football',
-    leagueLogo: game.league?.logo || '',
-    country: game.league?.country || '',
-    home: game.teams?.home?.name || 'Home Team',
-    away: game.teams?.away?.name || 'Away Team',
-    score: `${game.goals?.home ?? '-'} - ${game.goals?.away ?? '-'}`,
-    status: game.fixture?.status?.short || 'NS',
-    time: new Date(game.fixture.date).toLocaleTimeString('fr-MA', {
-      timeZone: 'Africa/Casablanca',
-      hour: '2-digit',
-      minute: '2-digit',
-    }),
-    homeLogo: game.teams?.home?.logo,
-    awayLogo: game.teams?.away?.logo,
-  })
-
-  // Sort all matches by date
-  const sortedGames = [...games].sort(
-    (a, b) => new Date(a.fixture.date) - new Date(b.fixture.date)
-  ).slice(0, 9)
-
-  // Group matches by league
-  const leagueGroups = Object.values(
-    sortedGames.reduce((groups, game) => {
-      const leagueId = game.league?.id || 'other'
-
-      if (!groups[leagueId]) {
-        groups[leagueId] = {
-          id: leagueId,
-          name: game.league?.name || 'Other competitions',
-          logo: game.league?.logo || '',
-          country: game.league?.country || '',
-          matches: [],
-        }
-      }
-
-      groups[leagueId].matches.push(formatGame(game))
-
-      return groups
-    }, {})
-  ).sort((a, b) => a.name.localeCompare(b.name))
-
-  // Count live matches
-  const liveStatuses = ['1H', '2H', 'HT', 'ET', 'BT', 'P', 'LIVE']
-
-  const liveMatches = games.filter(game =>
-    liveStatuses.includes(game.fixture?.status?.short)
-  )
-
-  return (
-    <div className="app">
-      <Sidebar />
-
-      <main className="main-content">
-        <Navbar />
-
-        <div className="dashboard">
-
-          <FeaturedPlayer
-            name="Football"
-            club="World Football"
-            country="International"
-            goals={0}
-            assists={0}
-            rating={0}
-          />
-
-          {/* Matches grouped by league */}
-
-          {loading && <p>Loading football matches...</p>}
-
-          {error && (
-            <p className="error-message">
-              Error loading matches: {error}
-            </p>
-          )}
-
-          {!loading && !error && games.length === 0 && (
-            <p>No matches available for this date.</p>
-          )}
-
-          {!loading && !error && leagueGroups.length > 0 && (
-            <div className="matches-grid leagues-grid">
-              {leagueGroups.map(league => (
-                <MatchSection
-                  key={league.id}
-                  title={league.name}
-                  leagueLogo={league.logo}
-                  country={league.country}
-                  matches={league.matches}
-                />
-              ))}
-            </div>
-          )}
-
-          {/* Live Matches Count */}
-
-          {!loading && liveMatches.length > 0 && (
-            <p className="live-matches-count">
-              🔴 {liveMatches.length} Live Match(es)
-            </p>
-          )}
-          {/* <PlayersTable /> */}
-          <CurrentSquad />
-          
-
-          {/* Players and News Section */}
-
-          <div className="bottom-grid">
-
-            <PlayerList
-              title="Top Players of the Week"
-              players={players}
-            />
-
-            <PlayerList
-              title="Most Valuable Players"
-              players={players}
-              valuable
-            />
-
-            <LatestNews />
-
-            <Standings />
-
-          </div>
-
+  const dispatch = useDispatch()
+  const team = useSelector(selectTeam)
+  const { captain, vice } = useSelector(selectSquad)
+  const scores = useSelector(selectScores)
+  const bench = useSelector(selectBench)
+  const budget = useSelector(selectBudget)
+  const warning = useSelector(selectWarning)
+  const home = page === 'Accueil'
+  const fantasy = page === 'Fantasy'
+  function go(target) {
+    navigate(paths[pages.indexOf(target)])
+    window.scrollTo(0, 0)
+  }
+  const list = directory(page==='Joueurs' ? Object.fromEntries(params) : {q:query})
+  const players = directory({league:params.get('league')})
+  if (!user && (fantasy || leaderboard || pathname === '/profile')) {
+    return <Navigate to="/login" replace state={{returnTo:pathname+queryString}}/>
+  }
+  return <div className="app">
+    <aside className="sidebar">
+      <div className="brand"><span>PH</span>Player’s Hub<ThemeSwitch/></div>
+      <Link className="coach-link" aria-current={accountPage ? 'page' : undefined} to={user ? '/profile' : '/login'}>
+        {user ? 'Mon profil · '+user.name : 'Se connecter'}
+      </Link>
+      <nav className="navigation">{pages.map(item =>
+        <button key={item} aria-current={!accountPage && (page === item || (leaderboard && item === 'Fantasy')) ? 'page' : undefined} onClick={() => go(item)}><Icon name={item}/>{item}</button>
+      )}</nav>
+    </aside>
+    <main className="main-content" key={pathname}>
+      {accountPage ? <Account key={pathname}/> : <>
+      <header className="demo-head"><h1>{slug ? 'Profil du joueur' : page}</h1><small>{clubId || page === 'Matchs' ? 'Saison 2024–2025' : clubTable ? 'Classement final · 2024–2025' : home ? 'Résultats 2024–2025 · Joueurs en démo' : 'Démo hors ligne · Statistiques fictives'}</small></header>
+      {clubId && <Suspense fallback={<LoadingCards label="Chargement du club"/>}><Club key={clubId} id={clubId}/></Suspense>}
+      {slug && <Profile slug={slug}/>}
+      {page === 'Onze type' && <WeeklyTeam/>}
+      {home && <section className="featured-player">
+        <div className="featured-content">
+          <span className="label"><Icon name="Fantasy"/> FANTASY FOOTBALL</span>
+          <h2>Compose<br/>ton <i>onze.</i></h2>
+          <p>15 joueurs · Formation 4-3-3 · Budget de 100 M</p>
+          <button onClick={() => go('Fantasy')}>{team.length ? 'Mon équipe' : 'Créer mon équipe'} →</button>
         </div>
-      </main>
-    </div>
-  )
+      </section>}
+      {(home || page === 'Matchs') && <Suspense fallback={<LoadingCards label="Chargement des résultats"/>}><Results home={home}/></Suspense>}
+      {page === 'Classements' && <nav className="rank-tabs" aria-label="Type de classement">
+        <Link to="/rankings" aria-current={clubTable ? 'page' : undefined}>Championnats</Link>
+        <Link to="/rankings?view=players" aria-current={!clubTable ? 'page' : undefined}>Joueurs · Démo</Link>
+        <Link to="/leaderboard">Fantasy</Link>
+      </nav>}
+      {home && <Overview/>}
+      {clubTable && <LeagueTable/>}
+      {page === 'Classements' && !clubTable && <DirectoryFilters rankings count={players.length}/>}
+      {page === 'Classements' && !clubTable && <div className="demo-grid">
+        {Object.entries({ goals: 'Buteurs', assists: 'Passeurs', saves: 'Arrêts' }).map(([key, title]) =>
+          <section className="panel" key={key}><h2>{title}</h2>
+            {players.filter(p => p[key]).sort((a,b) => b[key] - a[key]).slice(0, 10).map((p,i) =>
+              <Link className="demo-row ranking" to={playerPath(p)} state={{from:page}} key={p.id}>{i+1}. <Portrait player={p}/>{p.name} <Kit club={p.club}/><b>{p[key]}</b></Link>)}
+          </section>)}
+      </div>}
+      {(fantasy || leaderboard) && <nav className="rank-tabs" aria-label="Fantasy">
+        <Link to="/fantasy" aria-current={fantasy ? 'page' : undefined}>Mon équipe</Link>
+        <Link to="/leaderboard" aria-current={leaderboard ? 'page' : undefined}>Classement Fantasy</Link>
+      </nav>}
+      {leaderboard && <Leaderboard/>}
+      {fantasy && <section className="squad">
+        <Pitch scores={scores} captain={captain} vice={vice} pick={role=>{
+          search(role)
+          document.getElementById('market').scrollIntoView()
+        }}/>
+        <div className="panel roster">
+        <h2>Mon équipe · {team.length}/15 · {budget} M disponibles</h2>
+        <p>{positions.map((pos,i) => pos + ' ' + team.filter(p => p.role === i).length + '/' + limits[i]).join(' · ')}</p>
+        {warning && <p role="alert">{warning}</p>}
+        {team.length > 0 && <div className="round" aria-live="polite">
+          <strong>Journée 1 · Simulation</strong>
+          <b>{scores.reduce((sum, p) => sum + p.score, 0)} pts</b>
+          <p>Seuls les titulaires marquent. Le capitaine double ses points. En cas d’absence, le vice-capitaine prend le relais.</p>
+          <details><summary>Barème des points</summary>
+            <p>Participation +2 · Passe +3 · But +4 en attaque, +5 au milieu, +6 en défense ou au but.</p>
+            <p>Sans but encaissé +4 pour les gardiens et défenseurs · 3 arrêts +1 · Jaune −1 · Rouge −3.</p>
+          </details>
+        </div>}
+        {!team.length && <button onClick={() => dispatch(loadExample())}>Essayer une équipe complète</button>}
+        {team.length > 0 && <p>4-3-3 · C = capitaine · V = vice-capitaine</p>}
+        {[...scores, ...bench].map(p =>
+          <div className="demo-row" id={'player-'+p.id} key={p.id}>
+            <span><Link to={playerPath(p)} state={{from:page}}>{p.name}</Link> · {p.position} · {p.club}</span>
+            {p.score !== undefined ? <div>
+              <b>{p.doubled ? '×2 · ' : ''}{p.score} pts </b>
+              <button aria-pressed={captain === p.id} onClick={() => dispatch(assignLeader({id:p.id,role:'captain'}))}>C</button>
+              <button aria-pressed={vice === p.id} onClick={() => dispatch(assignLeader({id:p.id,role:'vice'}))}>V</button>
+            </div> : <button onClick={() => dispatch(promotePlayer(p.id))}>Banc → Titulaire</button>}
+            <button onClick={() => dispatch(removePlayer(p.id))}>Retirer</button>
+        </div>)}
+        </div>
+      </section>}
+      {!slug && (home || fantasy || page === 'Joueurs') && <>
+        <div className="demo-head" id="market"><h2>{fantasy ? 'Marché des joueurs' : home ? 'Joueurs' : 'Annuaire'}</h2>
+          <input type="search" aria-label="Recherche" placeholder="Joueur, club ou poste" value={query} onChange={e => search(e.target.value)} />
+        </div>
+        {page === 'Joueurs' && <DirectoryFilters count={list.length}/>}
+        {!list.length && <p>Aucun joueur trouvé.</p>}
+        <div className="demo-grid">{list.slice(0, home && !query ? 6 : list.length).map(p =>
+          <article key={p.id} className="panel player">
+            <Portrait player={p}/>
+            <small><Kit club={p.club}/>{p.club} · {p.position}</small>
+            <h3><Link to={playerPath(p)} state={{from:page}}>{p.name}</Link></h3>
+            <p>{p.role ? `${p.goals} but${p.goals>1?'s':''} · ${p.assists} passe${p.assists>1?'s':''}` : p.saves + ' arrêts'}</p>
+            {fantasy && <button disabled={!!issue(team,p)} onClick={() => dispatch(addPlayer(p.id))}>{issue(team,p) || 'Ajouter'} · {p.price} M</button>}
+          </article>)}</div>
+      </>}
+      </>}
+    </main>
+  </div>
 }
-
 export default App

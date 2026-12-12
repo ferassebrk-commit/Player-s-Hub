@@ -1,0 +1,15 @@
+.sidebar .coach-link{display:block;max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;color:var(--green);font-weight:600;font-size:14px;padding:10px 12px;border:1px solid #285344;border-radius:10px}
+.account{max-width:640px;margin:36px auto}
+.account-banner{background:linear-gradient(90deg,#071725ed,#07172555),url('../assets/stadium.png') center/cover;padding:34px 24px;border-radius:18px 18px 0 0;overflow-wrap:anywhere}
+.account-banner h1{margin:12px 0}
+.account .account-panel{border-radius:0 0 18px 18px;padding:clamp(16px,3vw,30px)}
+.account-panel,.account form,.account label{display:grid;gap:16px}
+.account label{gap:6px;font-weight:600}
+.account input{min-width:0;width:100%;font-weight:400}
+.account .account-primary{background:var(--green);color:#062417}
+.account a,.account [role=status],.coach-stats b{color:var(--green)}
+.account [role=alert]{color:#ff9999}
+.coach-stats{display:flex;justify-content:space-between;color:var(--muted);font-size:13px}
+.coach-stats b{display:block;font-size:22px}
+@media(min-width:1121px){.sidebar .coach-link{margin-bottom:20px}.sidebar .brand{margin-bottom:24px}}
+@media(max-width:1120px){.sidebar .coach-link{max-width:44%}.account{margin:16px auto}}

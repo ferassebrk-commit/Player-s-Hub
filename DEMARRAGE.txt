@@ -1,0 +1,16 @@
+PLAYER’S HUB
+Version locale de soutenance
+
+1. Extraire tout le fichier ZIP. Utiliser Node.js 24.
+2. Ouvrir un terminal dans le dossier contenant ce fichier.
+3. Exécuter la commande suivante
+
+node scripts/demo.mjs
+
+4. Ouvrir http://127.0.0.1:4180/soutenance et laisser le terminal ouvert.
+5. Dans Fantasy, choisir le mode démo puis « Essayer une équipe complète » si nécessaire.
+6. Pour arrêter le serveur, utiliser Ctrl+C dans son terminal.
+
+Aucune installation npm et aucune clé API ne sont nécessaires pour cette copie.
+En cas de port occupé, exécuter node scripts/demo.mjs 4181 et utiliser l’adresse affichée.
+Le guide de répétition est dans docs/soutenance.md.

@@ -1,0 +1,282 @@
+[
+  {
+    "espn": 196176,
+    "name": "David Raya",
+    "birth": "1995-09-15",
+    "cm": 183.0,
+    "country": "Spain"
+  },
+  {
+    "espn": 277385,
+    "name": "William Saliba",
+    "birth": "2001-03-24",
+    "cm": 193.0,
+    "country": "France"
+  },
+  {
+    "espn": 238262,
+    "name": "Declan Rice",
+    "birth": "1999-01-14",
+    "cm": 188.0,
+    "country": "England"
+  },
+  {
+    "espn": 280555,
+    "name": "Bukayo Saka",
+    "birth": "2001-09-05",
+    "cm": 178.0,
+    "country": "England"
+  },
+  {
+    "espn": 196876,
+    "name": "Alisson Becker",
+    "birth": "1992-10-02",
+    "cm": 193.0,
+    "country": "Brazil"
+  },
+  {
+    "espn": 157892,
+    "name": "Virgil van Dijk",
+    "birth": "1991-07-08",
+    "cm": 196.0,
+    "country": "Netherlands"
+  },
+  {
+    "espn": 249299,
+    "name": "Alexis Mac Allister",
+    "birth": "1998-12-24",
+    "cm": 175.0,
+    "country": "Argentina"
+  },
+  {
+    "espn": 173896,
+    "name": "Mohamed Salah",
+    "birth": "1992-06-15",
+    "cm": 175.0,
+    "country": "Egypt"
+  },
+  {
+    "espn": 134283,
+    "name": "Thibaut Courtois",
+    "birth": "1992-05-11",
+    "cm": 201.0,
+    "country": "Belgium"
+  },
+  {
+    "espn": 169438,
+    "name": "Antonio Rüdiger",
+    "birth": "1993-03-03",
+    "cm": 190.0,
+    "country": "Germany"
+  },
+  {
+    "espn": 291281,
+    "name": "Jude Bellingham",
+    "birth": "2003-06-29",
+    "cm": 185.0,
+    "country": "England"
+  },
+  {
+    "espn": 231388,
+    "name": "Kylian Mbappé",
+    "birth": "1998-12-20",
+    "cm": 178.0,
+    "country": "France"
+  },
+  {
+    "espn": 140740,
+    "name": "Marc-André ter Stegen",
+    "birth": "1992-04-30",
+    "cm": 188.0,
+    "country": "Germany"
+  },
+  {
+    "espn": 231692,
+    "name": "Jules Koundé",
+    "birth": "1998-11-12",
+    "cm": 180.0,
+    "country": "France"
+  },
+  {
+    "espn": 250465,
+    "name": "Pedri",
+    "birth": "2002-11-25",
+    "cm": 175.0,
+    "country": "Spain"
+  },
+  {
+    "espn": 362150,
+    "name": "Lamine Yamal",
+    "birth": "2007-07-13",
+    "cm": 178.0,
+    "country": "Spain"
+  },
+  {
+    "espn": 93197,
+    "name": "Yann Sommer",
+    "birth": "1988-12-17",
+    "cm": 183.0,
+    "country": "Switzerland"
+  },
+  {
+    "espn": 249280,
+    "name": "Alessandro Bastoni",
+    "birth": "1999-04-13",
+    "cm": 190.0,
+    "country": "Italy"
+  },
+  {
+    "espn": 204441,
+    "name": "Nicolò Barella",
+    "birth": "1997-02-07",
+    "cm": 175.0,
+    "country": "Italy"
+  },
+  {
+    "espn": 219713,
+    "name": "Lautaro Martínez",
+    "birth": "1997-08-22",
+    "cm": 175.0,
+    "country": "Argentina"
+  },
+  {
+    "espn": 189026,
+    "name": "Mike Maignan",
+    "birth": "1995-07-03",
+    "cm": 190.0,
+    "country": "France"
+  },
+  {
+    "espn": 236210,
+    "name": "Fikayo Tomori",
+    "birth": "1997-12-19",
+    "cm": 185.0,
+    "country": "England"
+  },
+  {
+    "espn": 277307,
+    "name": "Youssouf Fofana",
+    "birth": "1999-01-10",
+    "cm": 185.0,
+    "country": "France"
+  },
+  {
+    "espn": 258917,
+    "name": "Rafael Leão",
+    "birth": "1999-06-10",
+    "cm": 188.0,
+    "country": "Portugal"
+  },
+  {
+    "espn": 84774,
+    "name": "Manuel Neuer",
+    "birth": "1986-03-27",
+    "cm": 193.0,
+    "country": "Germany"
+  },
+  {
+    "espn": 236721,
+    "name": "Alphonso Davies",
+    "birth": "2000-11-02",
+    "cm": 185.0,
+    "country": "Canada"
+  },
+  {
+    "espn": 303821,
+    "name": "Jamal Musiala",
+    "birth": "2003-02-26",
+    "cm": 185.0,
+    "country": "Germany"
+  },
+  {
+    "espn": 142200,
+    "name": "Harry Kane",
+    "birth": "1993-07-28",
+    "cm": 188.0,
+    "country": "England"
+  },
+  {
+    "espn": 238544,
+    "name": "Gregor Kobel",
+    "birth": "1997-12-06",
+    "cm": 196.0,
+    "country": "Switzerland"
+  },
+  {
+    "espn": 286828,
+    "name": "Nico Schlotterbeck",
+    "birth": "1999-12-01",
+    "cm": 190.0,
+    "country": "Germany"
+  },
+  {
+    "espn": 197628,
+    "name": "Julian Brandt",
+    "birth": "1996-05-02",
+    "cm": 185.0,
+    "country": "Germany"
+  },
+  {
+    "espn": 186381,
+    "name": "Serhou Guirassy",
+    "birth": "1996-03-12",
+    "cm": 188.0,
+    "country": "Guinea"
+  },
+  {
+    "espn": 217092,
+    "name": "Gianluigi Donnarumma",
+    "birth": "1999-02-25",
+    "cm": 196.0,
+    "country": "Italy"
+  },
+  {
+    "espn": 240233,
+    "name": "Achraf Hakimi",
+    "birth": "1998-11-04",
+    "cm": 180.0,
+    "country": "Morocco"
+  },
+  {
+    "espn": 288897,
+    "name": "Vitinha",
+    "birth": "2000-02-13",
+    "cm": 173.0,
+    "country": "Portugal"
+  },
+  {
+    "espn": 229744,
+    "name": "Ousmane Dembélé",
+    "birth": "1997-05-15",
+    "cm": 178.0,
+    "country": "France"
+  },
+  {
+    "espn": 167192,
+    "name": "Gerónimo Rulli",
+    "birth": "1992-05-20",
+    "cm": 188.0,
+    "country": "Argentina"
+  },
+  {
+    "espn": 271555,
+    "name": "Leonardo Balerdi",
+    "birth": "1999-01-26",
+    "cm": 188.0,
+    "country": "Argentina"
+  },
+  {
+    "espn": 207136,
+    "name": "Valentin Rongier",
+    "birth": "1994-12-07",
+    "cm": 173.0,
+    "country": "France"
+  },
+  {
+    "espn": 276221,
+    "name": "Mason Greenwood",
+    "birth": "2001-10-01",
+    "cm": 180.0,
+    "country": "England"
+  }
+]

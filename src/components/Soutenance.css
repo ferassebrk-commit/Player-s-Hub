@@ -1,0 +1,15 @@
+.defense{max-width:1120px;margin:auto;padding:clamp(12px,3vw,44px)}
+.defense header{padding:clamp(24px,5vw,68px);background:linear-gradient(90deg,#041220ed,transparent 90%),url('../assets/stadium.png') 58% center/cover;color:white;border-radius:20px}
+.defense header .label,.defense header a{color:#71ffaf}
+.defense h1{font-size:clamp(38px,6vw,80px);letter-spacing:-.04em;margin:12px 0}
+.defense header p{max-width:52%;margin-bottom:24px;font-size:clamp(16px,1.6vw,21px);text-shadow:0 1px 6px black}
+.defense section{margin:32px 0}
+.defense section p,.defense footer{color:var(--muted);line-height:1.65}
+.defense section>p{margin:10px 0;max-width:78ch;font-size:17px}
+.defense ol{margin-top:20px;list-style:none}
+.defense li a{display:grid;grid-template-columns:44px 1fr 24px;align-items:center;gap:12px;border-top:1px solid var(--edge);padding:17px 0}
+.defense li b,.defense li span{color:var(--green);font-size:20px}
+.defense strong{font-size:19px}
+.defense footer{font-size:13px;border-top:1px solid var(--edge);padding-top:16px}
+@media(max-width:600px){.defense header p{max-width:80%}.defense li a{grid-template-columns:28px 1fr 16px}}
+@media print{.defense{padding:0;color:black;--muted:#234;--green:#075}.defense header{padding:0;color:black}.defense header p{max-width:100%;text-shadow:none}.defense header a,.defense header span{display:none}.defense h1{font-size:32px}.defense section{margin:12px 0}.defense li a{padding:6px 0}.defense section>p,.defense p{font-size:13px}}

@@ -22,7 +22,7 @@ function MatchSection({ title, matches = [], leagueLogo, country }) {
         </div>
 
         <span className="match-count">
-          {matches.length} Match{matches.length > 1 ? 'es' : ''}
+          {matches.length} match{matches.length > 1 ? 's' : ''}
         </span>
 
       </div>

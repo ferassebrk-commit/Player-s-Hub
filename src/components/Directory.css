@@ -1,0 +1,12 @@
+.directory-filters,.champions{display:grid;gap:12px;grid-template-columns:repeat(4,minmax(0,1fr))}
+.directory-filters label{font-size:14px;color:var(--muted)}
+.directory-filters select{width:100%;display:block;margin-top:6px}
+.champions{grid-template-columns:repeat(5,minmax(0,1fr))}
+.champions .panel{display:grid;justify-items:center;text-align:center;gap:6px;padding:16px 6px}
+.champions img{width:44px;height:44px;object-fit:contain}
+.champions b,.demo-head>a,.player>b{color:var(--green)}
+@media(max-width:800px){
+  .champions,.directory-filters{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .champions .panel:last-child{grid-column:1/-1}
+  .directory-filters select{padding:10px 6px}
+}

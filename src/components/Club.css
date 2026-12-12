@@ -1,0 +1,17 @@
+.club-banner,.club-player,.club-numbers{display:flex;align-items:center}
+.club-banner{gap:4%;padding:4%;margin:18px 0;background:linear-gradient(90deg,#0a1928 5%,#092029e6 45%,#03141e44),url('../assets/stadium.png') center 30%/cover;border-radius:18px}
+.club-banner img{width:clamp(65px,12vw,135px);filter:drop-shadow(0 6px 12px #0005)}
+.club-banner h2{font-size:clamp(24px,4vw,52px);margin:10px 0}
+.club-numbers{background:#111c2b;border-radius:14px;padding:18px 0;flex-wrap:wrap;row-gap:18px}
+.club-numbers div{flex:1 0 12.5%;text-align:center}
+.club-numbers dt{font-size:12px;color:var(--muted)}
+.club-numbers dd{font-size:23px;font-weight:700}
+.club-numbers div:nth-child(-n+2),.club-player strong,.club>a{color:var(--green)}
+.club-player{gap:14px;padding:12px;background:#111c2b;border:1px solid var(--edge);border-radius:14px}
+.club-player strong{margin-left:auto}
+.club-player small,.club>small{display:block}
+.club>small{margin-top:20px}
+.club-player span,.club-player img{flex:none;width:46px;height:46px;border-radius:50%;background:#203249;line-height:46px;text-align:center;font-weight:700}
+.club-player img{background:#164b3e}
+@media(max-width:1050px){.club-numbers div{flex-basis:25%}}
+@media(max-width:520px){.club-banner p,.club-numbers dt{font-size:11px}.club .demo-head h2{font-size:18px}.club select{font-size:13px}}

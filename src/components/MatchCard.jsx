@@ -1,3 +1,7 @@
+import { Kit } from './Football'
+import { Link } from 'react-router-dom'
+import { crests } from '../data/media'
+
 function MatchCard({ match }) {
   const liveStatuses = ['1H', '2H', 'HT', 'ET', 'BT', 'P', 'LIVE']
   const finishedStatuses = ['FT', 'AET', 'PEN']
@@ -9,8 +13,8 @@ function MatchCard({ match }) {
 
   const getStatus = () => {
     if (isLive) return 'LIVE'
-    if (isFinished) return 'FINISHED'
-    if (isUpcoming) return 'UPCOMING'
+    if (isFinished) return 'Terminé'
+    if (isUpcoming) return 'À venir'
     return match.status
   }
 
@@ -19,7 +23,7 @@ function MatchCard({ match }) {
 
       <div className="match-teams">
 
-        <div className="team">
+        <Link className="team" to={'/clubs/'+crests[match.home]}>
           {match.homeLogo ? (
             <img
               src={match.homeLogo}
@@ -27,17 +31,17 @@ function MatchCard({ match }) {
               className="team-logo"
             />
           ) : (
-            <span className="team-logo">⚽</span>
+            <Kit club={match.home}/>
           )}
 
           <span>{match.home}</span>
-        </div>
+        </Link>
 
         <strong>
           {isUpcoming ? match.time : match.score}
         </strong>
 
-        <div className="team">
+        <Link className="team" to={'/clubs/'+crests[match.away]}>
           {match.awayLogo ? (
             <img
               src={match.awayLogo}
@@ -45,11 +49,11 @@ function MatchCard({ match }) {
               className="team-logo"
             />
           ) : (
-            <span className="team-logo">⚽</span>
+            <Kit club={match.away}/>
           )}
 
           <span>{match.away}</span>
-        </div>
+        </Link>
 
       </div>
 

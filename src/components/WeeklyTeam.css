@@ -1,0 +1,28 @@
+.week-head,.week-head nav,.spotlight p,.highlights{display:flex;align-items:center;gap:10px}
+.week-head{justify-content:space-between;flex-wrap:wrap;margin-bottom:18px}
+.week-head nav a,.highlights span{padding:7px 13px;background:#1e2d3e;border-radius:9px;font-size:14px;font-weight:600}
+.week-head nav a[aria-current]{background:var(--green);color:#08251b}
+.weekly-info{display:grid;gap:16px}
+.weekly-info p{font-size:14px;line-height:1.6}
+.weekly-info summary{cursor:pointer;margin:16px 0 8px;font-weight:600}
+.weekly-info details p+p{margin-top:10px}
+.weekly-info .demo-row b{font-size:24px}
+.weekly .spotlight{position:relative;isolation:isolate;overflow:hidden;padding:26px;background:radial-gradient(ellipse at 95% 35%,#775d28,transparent 54%),#141e2b;border-color:#655230}
+.spotlight .label,.spotlight strong{color:#ffdb78}
+.spotlight .portrait{position:absolute;right:-3%;top:30px;width:45%;height:190px;z-index:-1;mask-image:linear-gradient(black 70%,transparent)}
+.weekly .spotlight h2{font-size:clamp(23px,2.3vw,34px);max-width:64%;margin:22px 0 9px}
+.spotlight p{max-width:66%;color:white}
+.spotlight .kit{width:24px;height:24px;object-fit:contain}
+.spotlight strong{display:block;font-size:32px;margin:14px 0}
+.highlights{flex-wrap:wrap;margin-bottom:20px}
+.highlights span{font-size:13px}
+.spotlight a{color:var(--green);font-weight:600}
+.weekly-star .portrait{border-color:#ffdb63;box-shadow:0 0 16px #ffc74077}
+.line .weekly-star b{background:#ffdb63}
+@media(max-width:600px){
+  .sidebar .navigation{display:grid;grid-template-columns:repeat(3,1fr);gap:4px}
+  .sidebar .navigation button{font-size:11px;gap:5px;flex-direction:row;justify-content:center}
+  .navigation svg{width:15px}
+  .weekly .spotlight{padding:18px}
+  .week-head h2{font-size:19px}
+}
